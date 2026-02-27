@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat&display=swap");
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'montserrat', sans-serif;
+    overflow: hidden;
+    font-size: 24px;
+    background: #eee;
+}
+.container{
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-stack{
+    width: 300px;
+    height: 400px;
+    position: relative;
+}
+.card{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    color: ;
+    box-shadow: rgba(100, 100, 111, 0.2) 0 7px 29px;
+    transform-origin: bottom center;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card:nth-child(1){background: #897085;}
+.card:nth-child(2){background: #d18e9f;}
+.card:nth-child(3){background: #fff;}
+
+.card-stack.opened .card{ color: #897085; cursor: pointer;}
+.card-stack.opened .card:nth-child(1){
+    transform: rotate(-10deg);
+}
+.card-stack.opened .card:nth-child(2){
+    transform: rotate(10deg);
+}
+.card-stack.opened .card:nth-child(1):hover{
+    transform: rotate(-10deg) translateY(-20px);
+}
+.card-stack.opened .card:nth-child(2):hover{
+    transform: rotate(10deg) translateY(-20px);
+}
+.card-stack.opened .card:nth-child(3):hover{
+    transform:  translateY(-20px);
+}
+.nav-circle{
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #897085;
+    border-radius: 50%;
+    position: fixed;
+    bottom: -60px;
+    box-shadow: 0 0 29px rgba(100, 100, 111, 0.28);
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.175, 0.88, 0.32, 1.275);
+
+}
+.nav-circle:hover{
+    transform: scale(1.05);
+}
+.nav-circle.opened{
+    transform: rotate(180deg);
+}
+.nav-circle button{
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 10px;
+    background: transparent;
+    border: none;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+#open{ 
+    left:25%;
+}
+#close{
+    left: 25%;
+    top: 45%;
+}
